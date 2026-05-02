@@ -1,7 +1,13 @@
+import sys
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path("database/medical_store.db")
+if getattr(sys, "frozen", False):
+    BASE_DIR = Path(sys.executable).parent
+else:
+    BASE_DIR = Path(__file__).resolve().parent.parent
+
+DB_PATH = BASE_DIR / "database" / "medical_store.db"
 
 
 def get_connection():
